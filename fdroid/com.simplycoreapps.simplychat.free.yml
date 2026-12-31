@@ -1,0 +1,28 @@
+Categories:
+  - Internet
+License: GPL-3.0-or-later
+AuthorName: SimplyCoreApps
+AuthorEmail: info@simplycoreapps.com
+WebSite: https://chat.simplycoreapps.com
+SourceCode: https://github.com/marconisimin-eng/simplychat-free
+IssueTracker: https://github.com/marconisimin-eng/simplychat-free/issues
+
+AntiFeatures:
+  NonFreeNet:
+    en-US: Uses the SimplyChat service at chat.simplycoreapps.com.
+
+RepoType: git
+Repo: https://github.com/marconisimin-eng/simplychat-free.git
+
+Builds:
+  - versionName: '0.1'
+    versionCode: 1
+    commit: v0.1
+    subdir: app
+    gradle:
+      - yes
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: '0.1'
+CurrentVersionCode: 1
