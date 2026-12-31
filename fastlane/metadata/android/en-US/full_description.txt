@@ -1,0 +1,14 @@
+SimplyChat Free is a chat app that translates your messages automatically, so you can talk with people who speak another language.
+
+<b>Features</b>
+<ul>
+<li>Text chat with automatic translation</li>
+<li>Voice messages and photos, with translation</li>
+<li>Audio and video calls</li>
+<li>Translator for text and photos</li>
+</ul>
+
+<b>Without Google</b>
+This version contains no Google Play Services, no Firebase, no trackers and no ads. It only needs an internet connection.
+
+Note: the app uses the SimplyChat service at chat.simplycoreapps.com.
