@@ -1,0 +1,32 @@
+name: Build SimplyChat Free
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+      - name: Build release (come F-Droid, senza firma)
+        run: gradle :app:assembleRelease --stacktrace --no-daemon
+      - name: Controllo niente Google
+        run: |
+          APK=app/build/outputs/apk/release/app-release-unsigned.apk
+          unzip -l $APK > l.txt
+          if grep -qi "firebase\|gms\|com/google/android/play" l.txt; then echo "TROVATO GOOGLE"; exit 1; fi
+          if grep -rqi "firebase\|google-services\|play-services" --include=*.kts --include=*.gradle --include=*.xml .; then echo "TROVATO GOOGLE NEL CODICE"; exit 1; fi
+          echo OK
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SimplyChat-Free-unsigned
+          path: app/build/outputs/apk/release/app-release-unsigned.apk
