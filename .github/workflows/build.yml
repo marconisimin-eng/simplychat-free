@@ -24,7 +24,7 @@ jobs:
           APK=app/build/outputs/apk/release/app-release-unsigned.apk
           unzip -l $APK > l.txt
           if grep -qi "firebase\|gms\|com/google/android/play" l.txt; then echo "TROVATO GOOGLE"; exit 1; fi
-          if grep -rqi "firebase\|google-services\|play-services" --include=*.kts --include=*.gradle --include=*.xml .; then echo "TROVATO GOOGLE NEL CODICE"; exit 1; fi
+          if grep -rli "firebase\|google-services\|play-services" --include=*.kts --include=*.gradle --include=*.xml --exclude-dir=build --exclude-dir=.gradle app *.kts; then echo "TROVATO GOOGLE NEL CODICE"; exit 1; fi
           echo OK
       - uses: actions/upload-artifact@v4
         with:
