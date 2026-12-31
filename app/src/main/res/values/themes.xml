@@ -1,0 +1,13 @@
+<resources>
+    <style name="Theme.SimplyChat" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">@color/simply_primary</item>
+        <item name="colorPrimaryDark">@color/simply_dark</item>
+        <item name="colorAccent">@color/simply_primary</item>
+        <item name="android:statusBarColor">@color/simply_primary</item>
+        <item name="android:windowBackground">@color/white</item>
+    </style>
+    <style name="Theme.SimplyChat.Alert" parent="Theme.SimplyChat">
+        <item name="android:statusBarColor">@color/simply_dark</item>
+        <item name="android:windowBackground">@color/simply_dark</item>
+    </style>
+</resources>
