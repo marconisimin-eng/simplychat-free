@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">SimplyChat Free</string>
+    <string name="channel_name">Giocate</string>
+    <string name="channel_desc">Avvisi delle giocate (suona come una chiamata)</string>
+</resources>
